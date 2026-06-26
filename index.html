@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>想到金錢你會想跟他說什麼話呢？｜金錢關係練習</title>
+    <title>想到金錢，你會想跟他說什麼話呢？｜金錢關係練習</title>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500&family=Noto+Serif+TC:wght@300;400;500;600&family=Klee+One:wght@400;600&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -141,7 +141,6 @@
             border-bottom: 1px solid var(--accent-color);
         }
 
-        /* 修正：Placeholder 改為優雅置中，避免過度靠右 */
         textarea::placeholder {
             color: #BDB5AA;
             text-align: center;
@@ -155,6 +154,7 @@
             letter-spacing: 1.5px !important;
         }
 
+        /* 顯示信件內容 */
         .handwriting-box {
             position: relative;
             padding: 1.5rem 0.5rem;
@@ -167,6 +167,24 @@
             letter-spacing: 2px;
             z-index: 2;
             font-weight: 600;
+            opacity: 0; 
+            transition: opacity 1.2s ease-in-out; 
+        }
+
+        /* 第三頁與第四頁下方的分層漸變樣式 */
+        .feedback-group {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            opacity: 0; 
+            transition: opacity 1.2s ease-in-out; 
+        }
+
+        /* 新增：第四頁專用的分層動畫漸變控制 */
+        .p4-fade {
+            opacity: 0;
+            transition: opacity 1.2s ease-in-out;
         }
 
         .quote-box {
@@ -396,30 +414,38 @@
             <h2 style="text-align: left; font-size: 1.1rem; color: var(--text-light);">親愛的錢，我想對你講...</h2>
             <div id="displayLetter" class="handwriting-box"></div>
         </div>
-        <p style="margin-bottom: 2.5rem; color: var(--text-light); font-weight: 300;">書寫完之後，感受一下身體有沒有輕了一點點？</p>
-        <div class="btn-container">
-            <button class="btn" onclick="goToPage(4)">想聆聽更多的訊息 <span>➔</span></button>
+        
+        <div id="feedbackGroup" class="feedback-group">
+            <p style="margin-bottom: 2.5rem; color: var(--text-light); font-weight: 300;">書寫完之後，感受一下身體有沒有輕了一點點？</p>
+            <div class="btn-container">
+                <button class="btn" onclick="goToPage(4)">想聆聽更多的訊息 <span>➔</span></button>
+            </div>
         </div>
     </div>
 
     <div class="page" id="page4">
-        <div class="card">
-            <p class="highlight handwriting-text" style="margin-bottom: 2rem; font-size: 1.2rem; font-weight: 600;">豐盛健康愛給你的訊息</p>
-            <p class="handwriting-text" style="font-size: 1.1rem; margin-bottom: 1.2rem;">請告訴你自己你很棒</p>
-            <p class="handwriting-text" style="font-size: 1.1rem;">當你有任何金錢焦慮發生時</p>
-            <p class="handwriting-text" style="font-size: 1.1rem; margin-bottom: 0.5rem;">如果心中默念這個萬用咒語：</p>
+        <div class="card" style="margin-bottom: 1.5rem;">
+            <div id="p4G1" class="p4-fade">
+                <p class="highlight handwriting-text" style="margin-bottom: 2rem; font-size: 1.2rem; font-weight: 600;">豐盛健康愛給你的訊息</p>
+                <p class="handwriting-text" style="font-size: 1.1rem; margin-bottom: 1.2rem;">請告訴你自己你很棒</p>
+                <p class="handwriting-text" style="font-size: 1.1rem;">當你有任何金錢焦慮發生時</p>
+                <p class="handwriting-text" style="font-size: 1.1rem; margin-bottom: 0.5rem;">如果心中默念這個萬用咒語：</p>
+            </div>
             
-            <div class="quote-box handwriting-text" style="margin: 2rem 0; font-size: 1.4rem; font-weight: 600; line-height: 2;">
+            <div id="p4G2" class="quote-box handwriting-text p4-fade" style="margin: 2rem 0; font-size: 1.4rem; font-weight: 600; line-height: 2;">
                 「我現在重新選擇，<br>金錢正在支持我。」
             </div>
             
-            <p class="handwriting-text" style="margin-bottom: 0; font-size: 1.1rem;">可能會有意想不到的感受和效果。</p>
+            <div id="p4G3-text" class="p4-fade">
+                <p class="handwriting-text" style="margin-bottom: 0; font-size: 1.1rem;">可能會有意想不到的感受和效果。</p>
+            </div>
         </div>
         
-        <p style="font-size: 0.95rem; margin-bottom: 1rem; color: var(--text-light);">這只是一個開始，<br>是否願意重新開始認識你與金錢的關係呢？</p>
-        
-        <div class="btn-container">
-            <button class="btn-core" onclick="goToPage(5)">我願意重新開始認識你，錢。 <span>➔</span></button>
+        <div id="p4G3-btn" class="p4-fade" style="width: 100%; display: flex; flex-direction: column; align-items: center;">
+            <p style="font-size: 0.95rem; margin-bottom: 1rem; color: var(--text-light); text-align: center;">這只是一個開始，<br>是否願意重新開始認識你與金錢的關係呢？</p>
+            <div class="btn-container">
+                <button class="btn-core" onclick="goToPage(5)">我願意重新開始認識你，錢。 <span>➔</span></button>
+            </div>
         </div>
     </div>
 
@@ -431,7 +457,7 @@
             <p class="highlight" style="margin-bottom: 0; font-size: 0.95rem;">豐盛健康愛</p>
             <h3 class="serif-text" style="font-size: 1.5rem; color: var(--text-main); margin-bottom: 0.5rem;">金錢關係練習 30 天</h3>
 
-            <img src="money-30days-cover.jpg" alt="金錢關係練習" class="course-image">
+            <img src="money-30days-cover.png" alt="金錢關係練習" class="course-image">
 
             <ul>
                 <li><strong>30 個微練習：</strong>任何時間都可以寫的 5 分鐘自我對話。</li>
@@ -467,21 +493,58 @@
         if(targetPage) {
             targetPage.classList.add('active');
             targetPage.scrollTop = 0; 
+            
+            // 🆕 【重點修改】當切換到第四頁時，啟動進階分層動畫邏輯
+            if (pageNumber === 4) {
+                const g1 = document.getElementById('p4G1');
+                const g2 = document.getElementById('p4G2');
+                const g3t = document.getElementById('p4G3-text');
+                const g3b = document.getElementById('p4G3-btn');
+                
+                // 先清空為隱藏狀態
+                g1.style.opacity = '0';
+                g2.style.opacity = '0';
+                g3t.style.opacity = '0';
+                g3b.style.opacity = '0';
+                
+                // 第一層：0.4秒後浮現前言
+                setTimeout(() => { g1.style.opacity = '1'; }, 400);
+                
+                // 第二層：1.8秒後神聖浮現核心萬用咒語
+                setTimeout(() => { g2.style.opacity = '1'; }, 1800);
+                
+                // 第三層：3.2秒後浮現結尾文字與最終 commit 按鈕
+                setTimeout(() => { 
+                    g3t.style.opacity = '1'; 
+                    g3b.style.opacity = '1'; 
+                }, 3200);
+            }
         }
     }
 
-    // 書寫內容處理
+    // 處理書寫內容與第三頁分層延遲
     function processLetter() {
         const userInput = document.getElementById('moneyLetter').value.trim();
         const displayArea = document.getElementById('displayLetter');
+        const feedbackArea = document.getElementById('feedbackGroup');
         
-        if (userInput) {
-            displayArea.innerHTML = userInput.replace(/\n/g, '<br>');
-        } else {
-            displayArea.innerText = "謝謝金錢一直陪伴我";
-        }
+        displayArea.style.opacity = '0';
+        feedbackArea.style.opacity = '0';
         
         goToPage(3);
+        
+        setTimeout(() => {
+            if (userInput) {
+                displayArea.innerHTML = userInput.replace(/\n/g, '<br>');
+            } else {
+                displayArea.innerText = "謝謝金錢一直陪伴我";
+            }
+            displayArea.style.opacity = '1';
+        }, 1000);
+
+        setTimeout(() => {
+            feedbackArea.style.opacity = '1';
+        }, 2200);
     }
 </script>
 
