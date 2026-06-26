@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>想到金錢你會想跟他說什麼話呢？｜金錢關係練習</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500&family=Noto+Serif+TC:wght@300;400;500;600&family=Klee+One:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-gradient: linear-gradient(135deg, #FBF9F6 0%, #EFEBE1 100%);
+            --card-bg: rgba(255, 255, 255, 0.9);
+            --text-main: #3D3630;
+            --text-light: #7A7268;
+            --accent-color: #A37E62;
+            --accent-light: #D4C3B3;
+            --accent-hover: #8B674D;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body, html {
+            background: var(--bg-gradient);
+            color: var(--text-main);
+            font-family: 'Noto Sans TC', sans-serif;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            line-height: 1.8;
+            letter-spacing: 0.5px;
+        }
+
+        .app-container {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            height: 100dvh;
+            max-width: 480px;
+            margin: 0 auto;
+            background: transparent;
+            overflow: hidden;
+        }
+
+        .page {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            padding: 2.5rem 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px) scale(0.98);
+            transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), 
+                        transform 0.7s cubic-bezier(0.16, 1, 0.3, 1), 
+                        visibility 0.7s;
+            overflow-y: auto;
+        }
+
+        .page.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0) scale(1);
+            z-index: 10;
+        }
+
+        /* 標題與字體排版 */
+        h1, h2, h3, .serif-text {
+            font-family: 'Noto Serif TC', serif;
+            font-weight: 400;
+            color: var(--text-main);
+            text-align: center;
+            line-height: 1.6;
+            letter-spacing: 2px;
+        }
+
+        h1 { font-size: 1.5rem; margin-bottom: 2.5rem; }
+        h2 { font-size: 1.3rem; margin-bottom: 1.5rem; font-weight: 500; }
+        
+        /* 頂級透光卡片質感 */
+        .card {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            padding: 3rem 2rem;
+            border-radius: 2px;
+            box-shadow: 0 15px 35px rgba(61, 54, 48, 0.05), 
+                        inset 0 0 0 1px rgba(255, 255, 255, 0.8);
+            width: 100%;
+            margin-bottom: 2.5rem;
+            border: 1px solid rgba(163, 126, 98, 0.12);
+            position: relative;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 8px; left: 8px; right: 8px; bottom: 8px;
+            border: 1px solid rgba(163, 126, 98, 0.08);
+            pointer-events: none;
+        }
+
+        p {
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+            text-align: center;
+            color: var(--text-main);
+            font-weight: 300;
+        }
+
+        /* 輸入框：套用手寫字體 */
+        textarea {
+            width: 100%;
+            height: 160px;
+            background-color: transparent;
+            border: none;
+            border-bottom: 1px solid var(--accent-light);
+            color: var(--text-main);
+            font-family: 'Klee One', cursive;
+            font-size: 1.2rem;
+            resize: none;
+            padding: 1rem 0;
+            margin-bottom: 1.5rem;
+            transition: all 0.4s ease;
+            line-height: 2;
+            letter-spacing: 2px;
+            position: relative;
+            z-index: 2;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-bottom: 1px solid var(--accent-color);
+        }
+
+        /* 修正：Placeholder 改為優雅置中，避免過度靠右 */
+        textarea::placeholder {
+            color: #BDB5AA;
+            text-align: center;
+            font-family: 'Klee One', cursive;
+            font-weight: 400;
+        }
+
+        /* 手寫體外觀設定區 */
+        .handwriting-text {
+            font-family: 'Klee One', cursive !important;
+            letter-spacing: 1.5px !important;
+        }
+
+        .handwriting-box {
+            position: relative;
+            padding: 1.5rem 0.5rem;
+            margin: 1.5rem 0;
+            font-family: 'Klee One', cursive;
+            color: var(--text-main);
+            text-align: left;
+            font-size: 1.3rem;
+            line-height: 1.8;
+            letter-spacing: 2px;
+            z-index: 2;
+            font-weight: 600;
+        }
+
+        .quote-box {
+            position: relative;
+            padding: 2rem 1.5rem;
+            margin: 1.5rem 0;
+            font-family: 'Noto Serif TC', serif;
+            color: var(--text-main);
+            text-align: center;
+            font-size: 1.2rem;
+            letter-spacing: 1.5px;
+            z-index: 2;
+        }
+        .quote-box::before, .quote-box::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 30px;
+            height: 1px;
+            background-color: var(--accent-color);
+        }
+        .quote-box::before { top: 0; }
+        .quote-box::after { bottom: 0; }
+
+        .highlight {
+            color: var(--accent-color);
+            font-weight: 500;
+            letter-spacing: 2px;
+        }
+
+        /* 按鈕系統 */
+        .btn-container {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+        }
+
+        .btn {
+            background-color: #F4EFEA;
+            color: var(--accent-hover);
+            border: 1px solid rgba(163, 126, 98, 0.2);
+            padding: 1rem 2.5rem;
+            font-size: 1.05rem;
+            font-family: 'Noto Serif TC', serif;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            letter-spacing: 2px;
+            border-radius: 50px;
+            box-shadow: 0 4px 12px rgba(163, 126, 98, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn:hover, .btn:active {
+            background-color: var(--accent-color);
+            color: #FFF;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 15px rgba(163, 126, 98, 0.2);
+        }
+
+        .btn-core {
+            width: 100%;
+            background-color: var(--accent-color);
+            color: #FFF;
+            border: none;
+            padding: 1.2rem 1.5rem;
+            font-size: 1.1rem;
+            font-family: 'Noto Serif TC', serif;
+            letter-spacing: 2px;
+            cursor: pointer;
+            border-radius: 50px;
+            box-shadow: 0 8px 20px rgba(163, 126, 98, 0.2);
+            transition: all 0.3s ease;
+            margin-top: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-core:hover, .btn-core:active {
+            background-color: var(--accent-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 12px 25px rgba(163, 126, 98, 0.3);
+        }
+
+        .btn-solid {
+            background-color: var(--text-main);
+            color: #FFF;
+            width: 100%;
+            text-align: center;
+            border: none;
+            padding: 1.2rem;
+            font-size: 1.1rem;
+            letter-spacing: 2px;
+            border-radius: 50px;
+            box-shadow: 0 10px 20px rgba(61, 54, 48, 0.15);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-solid:hover, .btn-solid:active {
+            background-color: #2A2420;
+            transform: translateY(-2px);
+            box-shadow: 0 15px 25px rgba(61, 54, 48, 0.25);
+        }
+
+        /* 列表樣式 */
+        ul {
+            list-style: none;
+            margin: 1.5rem 0 2rem 0;
+            padding: 0 1rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        ul li {
+            margin-bottom: 1.2rem;
+            font-size: 0.95rem;
+            position: relative;
+            padding-left: 1.5rem;
+            text-align: left;
+            color: var(--text-main);
+            font-weight: 300;
+            line-height: 1.6;
+        }
+
+        ul li::before {
+            content: "✦";
+            color: var(--accent-light);
+            position: absolute;
+            left: 0;
+            font-size: 0.8rem;
+            top: 2px;
+        }
+
+        /* 價格區塊設計 */
+        .price-container {
+            margin: 0 0 2rem 0;
+            padding: 1.5rem 0;
+            border-top: 1px solid rgba(163, 126, 98, 0.15);
+            border-bottom: 1px solid rgba(163, 126, 98, 0.15);
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.4);
+        }
+
+        .price-label {
+            font-size: 0.95rem;
+            color: var(--accent-hover);
+            letter-spacing: 4px;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .price-value {
+            font-size: 2.5rem;
+            font-weight: 400;
+            color: var(--text-main);
+            font-family: 'Noto Serif TC', serif;
+            line-height: 1;
+            letter-spacing: 1px;
+            margin-bottom: 0.3rem;
+        }
+        
+        .price-currency {
+            font-size: 1.1rem;
+            margin-right: 6px;
+            font-weight: 300;
+            vertical-align: text-top;
+        }
+
+        .price-subtext {
+            font-size: 0.9rem;
+            color: var(--accent-hover);
+            font-weight: 400;
+            letter-spacing: 1.5px;
+        }
+
+        .course-image {
+            width: 100%;
+            max-width: 150px;
+            height: auto;
+            margin: 1rem auto 1.5rem auto;
+            display: block;
+            box-shadow: 0 15px 30px rgba(61, 54, 48, 0.1);
+            position: relative;
+            z-index: 2;
+            border-radius: 2px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+
+    <div class="page active" id="page1">
+        <h1 class="serif-text">想到金錢，<br>你會想對他說什麼？</h1>
+        <div class="btn-container">
+            <button class="btn" onclick="goToPage(2)">開始 <span>➔</span></button>
+        </div>
+    </div>
+
+    <div class="page" id="page2">
+        <div class="card">
+            <h2 style="text-align: left; margin-bottom: 1rem;">親愛的錢，我想對你講......</h2>
+            <textarea id="moneyLetter" placeholder="點擊此處，寫下你想說的話..."></textarea>
+            <p style="color: var(--text-light); font-size: 0.85rem; margin-top: 1rem; text-align: left;">
+                可能是道歉 / 可能是感謝<br>可能是解除誤會 / 或是你對他的感覺
+            </p>
+        </div>
+        <div class="btn-container">
+            <button class="btn" onclick="processLetter()">完成書寫 <span>➔</span></button>
+        </div>
+    </div>
+
+    <div class="page" id="page3">
+        <div class="card">
+            <h2 style="text-align: left; font-size: 1.1rem; color: var(--text-light);">親愛的錢，我想對你講...</h2>
+            <div id="displayLetter" class="handwriting-box"></div>
+        </div>
+        <p style="margin-bottom: 2.5rem; color: var(--text-light); font-weight: 300;">書寫完之後，感受一下身體有沒有輕了一點點？</p>
+        <div class="btn-container">
+            <button class="btn" onclick="goToPage(4)">想聆聽更多的訊息 <span>➔</span></button>
+        </div>
+    </div>
+
+    <div class="page" id="page4">
+        <div class="card">
+            <p class="highlight handwriting-text" style="margin-bottom: 2rem; font-size: 1.2rem; font-weight: 600;">豐盛健康愛給你的訊息</p>
+            <p class="handwriting-text" style="font-size: 1.1rem; margin-bottom: 1.2rem;">請告訴你自己你很棒</p>
+            <p class="handwriting-text" style="font-size: 1.1rem;">當你有任何金錢焦慮發生時</p>
+            <p class="handwriting-text" style="font-size: 1.1rem; margin-bottom: 0.5rem;">如果心中默念這個萬用咒語：</p>
+            
+            <div class="quote-box handwriting-text" style="margin: 2rem 0; font-size: 1.4rem; font-weight: 600; line-height: 2;">
+                「我現在重新選擇，<br>金錢正在支持我。」
+            </div>
+            
+            <p class="handwriting-text" style="margin-bottom: 0; font-size: 1.1rem;">可能會有意想不到的感受和效果。</p>
+        </div>
+        
+        <p style="font-size: 0.95rem; margin-bottom: 1rem; color: var(--text-light);">這只是一個開始，<br>是否願意重新開始認識你與金錢的關係呢？</p>
+        
+        <div class="btn-container">
+            <button class="btn-core" onclick="goToPage(5)">我願意重新開始認識你，錢。 <span>➔</span></button>
+        </div>
+    </div>
+
+    <div class="page" id="page5">
+        <div class="card" style="padding: 2.5rem 1.5rem;">
+            <h2>你做到了！</h2>
+            <p style="color: var(--text-light); margin-bottom: 1.5rem; line-height: 1.6;">謝謝你願意陪自己重新認識你與金錢關係。<br>如果你想繼續這段療癒的對話，這裡有一份工具。</p>
+            
+            <p class="highlight" style="margin-bottom: 0; font-size: 0.95rem;">豐盛健康愛</p>
+            <h3 class="serif-text" style="font-size: 1.5rem; color: var(--text-main); margin-bottom: 0.5rem;">金錢關係練習 30 天</h3>
+
+            <img src="money-30days-cover.jpg" alt="金錢關係練習" class="course-image">
+
+            <ul>
+                <li><strong>30 個微練習：</strong>任何時間都可以寫的 5 分鐘自我對話。</li>
+                <li><strong>專屬空間：</strong>LINE 社群，練習上有問題我們都在。</li>
+                <li><strong>書面電子檔課程：</strong>終身都可以持續練習。</li>
+                <li>現在報名再送 <strong>10 個金錢萬用咒電子檔</strong>。</li>
+            </ul>
+
+            <div class="price-container">
+                <div class="price-label">豐盛價</div>
+                <div class="price-value"><span class="price-currency">NT$</span>333</div>
+                <div class="price-subtext">一天只要 11 元</div>
+            </div>
+            
+            <div class="btn-container">
+                <a href="https://reurl.cc/V2K5r5" target="_blank" rel="noopener noreferrer" class="btn btn-solid">
+                    報名/看更多課程介紹 <span>➔</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    function goToPage(pageNumber) {
+        const pages = document.querySelectorAll('.page');
+        pages.forEach(page => {
+            page.classList.remove('active');
+        });
+        
+        const targetPage = document.getElementById('page' + pageNumber);
+        if(targetPage) {
+            targetPage.classList.add('active');
+            targetPage.scrollTop = 0; 
+        }
+    }
+
+    // 書寫內容處理
+    function processLetter() {
+        const userInput = document.getElementById('moneyLetter').value.trim();
+        const displayArea = document.getElementById('displayLetter');
+        
+        if (userInput) {
+            displayArea.innerHTML = userInput.replace(/\n/g, '<br>');
+        } else {
+            displayArea.innerText = "謝謝金錢一直陪伴我";
+        }
+        
+        goToPage(3);
+    }
+</script>
+
+</body>
+</html>
